@@ -1,83 +1,11 @@
-/* class-glass effect (verified against current DOM) */
+/* transparency */
+nav.joJglb,
+.KEDCCd,
 .gHz6xd,
 .YJHsie,
-.KEDCCd {
-  background-color: #18181875 !important;
-  border-color: #90909080 !important;
-}
-
-/* class-rounded corners */
-.YJHsie,
-.KEDCCd {
-  border-radius: 10px !important;
-}
-
-/* class-blurred glass panels */
-.YJHsie,
-.KEDCCd {
-  background-color: #08080890 !important;
-  backdrop-filter: blur(10px) !important;
-}
-
-/* class-new post zoom (SSPGKf = main content wrapper, verified) */
-.SSPGKf {
-  transition: 0.6s;
-}
-
-/*  class-sidebar $ rounding, darker blurred bg, scrollbar moved to the left */
-.tCcYY[role="menu"] {
-  background-color: transparent !important;
-}
 .rknsod {
-  background-color: #08080890 !important;
-  backdrop-filter: blur(10px) !important;
-  border-top-right-radius: 35px !important;
-  border-bottom-right-radius: 35px !important;
-  direction: rtl !important;
-}
-.uTwgne[aria-current="page"] {
-  background-color: #ffffff30 !important;
-  * {
-    background-color: transparent !important;
-  }
-}
-.uTwgne,
-.ug8OTc {
-  *:not(.pzaVke) {
-    pointer-events: none;
-  }
-  :hover {
-    background-color: #ffffff06 !important;
-  }
-  direction: ltr;
-}
-
-/* class-hover $ Hides top bar (joJglb + J6rR1b both verified present) */
-.joJglb:not(:hover),
-body:has(.joJglb:not(:hover)) .J6rR1b {
-  *:not(.QRiHXd) { /* NOTE: .QRiHXd not found — see below */
-    opacity: 0% !important;
-    transition: 0.2s !important;
-    pointer-events: none !important;
-  }
-  height: 35px !important;
-  transition: 0.3s !important;
-}
-.joJglb:hover,
-body:has(.joJglb:hover) .J6rR1b {
-  *:not(.QRiHXd) {
-    opacity: 100% !important;
-    transition: 0.4s !important;
-    pointer-events: all !important;
-  }
-  height: 70px !important;
-  transition: 0.3s !important;
-}
-
-/* class-transparency ("nav" is a tag selector, not hashed — still fires on every <nav>) */
-nav,
-.KEDCCd {
   background-color: transparent !important;
+  background: none !important;
   border: none !important;
   box-shadow: none !important;
   transition:
@@ -87,7 +15,58 @@ nav,
     box-shadow 0.5s ease-in-out !important;
 }
 
-/* class-darkreader */
+/* gc-glass panels $ frosted glass effect for course cards and side nav */
+.gHz6xd,
+.YJHsie,
+.rknsod {
+  background-color: #18181875 !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid #90909080 !important;
+}
+
+/* gc-rounded corners */
+.gHz6xd,
+.rknsod {
+  border-radius: 10px !important;
+}
+
+/* gc-sidebar $ darker blurred background for the left rail menu */
+.tCcYY[role="menu"] {
+  background-color: transparent !important;
+}
+.rknsod {
+  background-color: #08080890 !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-top-right-radius: 20px !important;
+  border-bottom-right-radius: 20px !important;
+}
+.uTwgne[aria-current="page"] {
+  background-color: #ffffff30 !important;
+}
+.uTwgne:hover,
+.ug8OTc:hover {
+  background-color: #ffffff10 !important;
+}
+
+/* gc-topbar-hover $ collapses the top title bar until hovered */
+.joJglb:not(:hover) {
+  height: 35px !important;
+  transition: 0.3s !important;
+  overflow: hidden !important;
+}
+.joJglb:hover {
+  height: 70px !important;
+  transition: 0.3s !important;
+}
+
+/* gc-smooth scroll */
+.SSPGKf {
+  transition: 0.6s !important;
+}
+
+/* darkreader $ fallback background variable for Dark Reader compatibility */
 :root {
   --darkreader-background-ffffff: transparent !important;
 }
